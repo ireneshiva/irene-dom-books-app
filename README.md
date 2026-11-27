@@ -1,75 +1,124 @@
-# React + TypeScript + Vite
+# Books App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React application that allows users to search for books using the Google Books API.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🔗 https://your-app.vercel.app
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Live search powered by Google Books API
+- Debounced requests to reduce unnecessary API calls
+- Pagination support
+- Configurable page size (5, 10, 15, or 20 results per page)
+- Book details page
+- Direct access to the book's Google Books page through `infoLink`
+- Responsive design
+- Truncated descriptions with ellipsis
+- Loading and error states
+- Search state persistence using sessionStorage
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- React
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- Google Books API
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## Getting Started
+
+### Clone the repository
+
+```bash
+git clone <repository-url>
+cd books-app
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_GOOGLE_BOOKS_API_KEY=your_api_key
+```
+
+---
+
+## Design Decisions
+
+### Live Search
+
+The application performs searches automatically while the user types, providing immediate feedback without requiring a submit button.
+
+### Debounced API Calls
+
+Search requests are debounced to avoid excessive API calls and improve performance.
+
+### Search State Persistence
+
+The latest search query, selected page, and page size are stored in `sessionStorage`.
+
+This allows users to navigate to a book details page and return to their previous search without losing context.
+
+### Empty Search Handling
+
+Empty searches do not trigger API requests. Instead, the application displays an empty state until the user enters a search term.
+
+### Pagination
+
+Pagination is implemented using the Google Books API `startIndex` parameter and allows users to customize the number of results displayed per page.
+
+---
+
+## Assumptions
+
+- Google Books API is the source of truth for all book information.
+- Empty searches should not trigger API requests.
+- Search state is preserved only during the current browser session.
+- Users are expected to return to their previous search results after viewing a book's details.
+
+---
+
+## Future Improvements
+
+- Unit tests
+- Integration tests
+- Accessibility improvements
+- URL-based search persistence
+- Advanced filtering by author, category, or language
+- Error Boundary implementation
+
+---
+
+## Author
+
+Technical assessment project built with React and TypeScript.

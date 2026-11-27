@@ -11,7 +11,7 @@ const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const [search, setSearch] = useState("harry potter");
+  const [search, setSearch] = useState("");
 
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -23,9 +23,24 @@ const HomePage = () => {
 
   const totalPages = Math.ceil(totalItems / pageSize);
 
+  const [initialized, setInitialized] = useState(false);
+
   useEffect(() => {
     document.title = "Books App";
   }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
+
+    sessionStorage.setItem(
+      "bookSearch",
+      JSON.stringify({
+        search,
+        currentPage,
+        pageSize,
+      })
+    );
+  }, [initialized, search, currentPage, pageSize]);
 
   useEffect(() => {
     let timer: number;
@@ -40,6 +55,33 @@ const HomePage = () => {
 
     return () => clearTimeout(timer);
   }, [loading]);
+
+  useEffect(() => {
+    const savedSearch = sessionStorage.getItem("bookSearch");
+
+    if (savedSearch) {
+      const parsed = JSON.parse(savedSearch);
+
+      setSearch(parsed.search ?? "");
+      setCurrentPage(parsed.currentPage ?? 1);
+      setPageSize(parsed.pageSize ?? 10);
+    }
+
+    setInitialized(true);
+  }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
+
+    sessionStorage.setItem(
+      "bookSearch",
+      JSON.stringify({
+        search,
+        currentPage,
+        pageSize,
+      })
+    );
+  }, [initialized, search, currentPage, pageSize]);
 
   useEffect(() => {
     if (!debouncedSearch.trim()) {
@@ -61,7 +103,7 @@ const HomePage = () => {
         );
 
         setBooks(data.items ?? []);
-        setTotalItems(data.totalItems);
+        setTotalItems(prev => prev || data.totalItems);
       } catch (error) {
         setError(
           "An error occurred while loading books. Please try again."
